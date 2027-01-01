@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.17"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -20,15 +20,16 @@ export type Database = {
           actor_id: string | null
           created_at: string
           id: string
-          meta: Json
+          meta: NonNullable<Json>
           target: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
           created_at?: string
           id?: string
-          meta?: Json
+          meta?: NonNullable<Json>
           target?: string | null
         }
         Update: {
@@ -36,7 +37,7 @@ export type Database = {
           actor_id?: string | null
           created_at?: string
           id?: string
-          meta?: Json
+          meta?: NonNullable<Json>
           target?: string | null
         }
         Relationships: []
@@ -52,6 +53,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -82,6 +84,7 @@ export type Database = {
           milestone: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -107,6 +110,7 @@ export type Database = {
           milestone: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           claim_date?: string
@@ -135,6 +139,7 @@ export type Database = {
           title: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -172,6 +177,7 @@ export type Database = {
           tournament_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bonus_points?: number
           ff_uid: string
@@ -227,6 +233,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_id?: string | null
@@ -261,6 +268,7 @@ export type Database = {
           token: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -281,17 +289,18 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -309,7 +318,7 @@ export type Database = {
           name: string
           per_kill: number
           prize_pool: number
-          prize_split: Json
+          prize_split: NonNullable<Json>
           results_published: boolean
           room_id: string | null
           room_password: string | null
@@ -319,6 +328,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           banner_url?: string | null
           category?: string
@@ -332,7 +342,7 @@ export type Database = {
           name: string
           per_kill?: number
           prize_pool?: number
-          prize_split?: Json
+          prize_split?: NonNullable<Json>
           results_published?: boolean
           room_id?: string | null
           room_password?: string | null
@@ -355,7 +365,7 @@ export type Database = {
           name?: string
           per_kill?: number
           prize_pool?: number
-          prize_split?: Json
+          prize_split?: NonNullable<Json>
           results_published?: boolean
           room_id?: string | null
           room_password?: string | null
@@ -378,6 +388,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           balance_after: number
@@ -407,6 +418,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -429,6 +441,7 @@ export type Database = {
           user_id: string
           winnings: number
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           locked?: number
@@ -457,6 +470,7 @@ export type Database = {
           upi_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           amount: number
@@ -540,7 +554,7 @@ export type Database = {
           name: string
           per_kill: number
           prize_pool: number
-          prize_split: Json
+          prize_split: NonNullable<Json>
           results_published: boolean
           room_id: string | null
           room_password: string | null
